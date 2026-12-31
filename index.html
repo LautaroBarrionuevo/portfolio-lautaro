@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lautaro Barrionuevo, programador jr</title>
+<meta name="description" content="Portfolio de Lautaro Barrionuevo, programador jr de Bariloche en Buenos Aires. Proyectos, recorrido, tecnologías y contacto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23173b33'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%23e8a72c'/%3E%3Cpath d='M2 27L13 9l7 11 3-4 7 11z' fill='%23eef1ef'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+/* Colores: se definen una vez y el modo oscuro solo cambia los valores */
+:root{
+  --bg:#eef1ef;--sky:#d3dfe0;--ink:#14231f;--soft:#4a5b55;--link:#1d5a70;--line:#bcc8c2;
+  --far:#8aa6ad;--mid:#3f6670;--near:#173b33;--sun:#e8a72c;
+  --trail:#6f8d8c;--mark:#173b33;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1a1d;--sky:#15282e;--ink:#e8efec;--soft:#a9bbb6;--link:#8cc7da;--line:#2c4347;
+    --far:#35535c;--mid:#22404a;--near:#06100f;
+    --trail:#56767d;--mark:#a9c3c6;
+    color-scheme:dark;
+  }
+}
+
+/* Base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif}
+.w{max-width:968px;margin:auto;padding:0 24px}
+h1,h2,h3{font-stretch:125%;line-height:1.1;margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:32px}
+h3{font-size:1.35rem;margin-bottom:12px}
+p{margin:0 0 14px;max-width:38em}
+img{display:block;width:100%;height:auto;object-fit:cover}
+a{color:var(--link);font-weight:600;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+section{padding-top:96px}
+
+/* Encabezado */
+.hero{background:linear-gradient(var(--bg),var(--sky))}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:28px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.3rem,8vw,5rem);line-height:1.02;letter-spacing:-.02em;padding:clamp(48px,9vw,96px) 0 20px}
+.lead{font-size:1.25rem;line-height:1.5;color:var(--soft);max-width:32em}
+.ridge{display:block;width:100%;aspect-ratio:1200/260;min-height:150px;max-height:420px}
+
+/* Proyectos */
+.project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;align-items:center}
+.project + .project{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+.tech{color:var(--soft);font-size:.92rem}
+.shot{border:1px solid var(--line)}
+.shot img{aspect-ratio:16/10;object-position:top}
+.ba{border:1px solid var(--line);font-size:.95rem}
+.ba div{padding:18px 20px}
+.ba div + div{border-top:1px solid var(--line)}
+.ba strong{display:block;margin-bottom:6px;font-size:.88rem;color:var(--soft)}
+.ba p{margin:0;max-width:23em;padding-left:1.2em}
+.good{text-indent:-1.2em}
+.ba i{font-style:normal;display:inline-block;width:1.2em;text-indent:0;color:var(--link)}
+
+/* Sendero: cada tramo dibuja media curva y el siguiente la continúa del otro lado */
+.trail{--r:64px;list-style:none;margin:0;padding:0}
+.trail li{position:relative;background:var(--bg);border:3px dashed var(--trail);padding:30px 40px 34px;margin-top:-3px}
+.trail li:nth-child(odd){border-right:0;border-radius:var(--r) 0 0 var(--r);margin-right:var(--r)}
+.trail li:nth-child(even){border-left:0;border-radius:0 var(--r) var(--r) 0;margin-left:var(--r)}
+.trail li:first-child{border-top-color:transparent}
+.trail li:last-child{border-bottom-color:transparent}
+.trail li::before{content:"";position:absolute;top:calc(50% - 11px);width:26px;height:22px;background:var(--mark);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.trail li:nth-child(odd)::before{left:-15px}
+.trail li:nth-child(even)::before{right:-15px}
+.trail .now::before{background:var(--sun)}
+.trail p{margin:0}
+.trail h3{font-size:1.15rem;margin-bottom:6px}
+.trail .when{color:var(--soft);font-size:.92rem;margin-bottom:6px}
+
+/* Herramientas */
+dl{display:grid;grid-template-columns:minmax(90px,180px) 1fr;gap:16px 24px;margin:0}
+dt{color:var(--soft)}
+dd{margin:0;max-width:38em}
+
+/* Fotos */
+.photos{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:32px}
+figure{margin:0}
+.photos img{height:clamp(300px,46vw,430px)}
+.photos .summit{object-position:50% 35%}
+.photos .lake{object-position:50% 70%;filter:saturate(.75)}
+figcaption{color:var(--soft);font-size:.92rem;margin-top:8px}
+
+/* Contacto */
+footer{background:var(--near);color:#eef3f1;margin-top:96px;padding:64px 0 calc(64px + env(safe-area-inset-bottom,0px))}
+footer h2{margin-bottom:16px}
+footer a{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+
+@media (max-width:620px){
+  section{padding-top:72px}
+  .trail{--r:22px}
+  .trail li{padding:24px 20px 28px}
+  .photos{grid-template-columns:1fr;gap:24px}
+  .photos img{height:auto;aspect-ratio:1}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="w">
+<nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sendero">Recorrido</a><a href="#contacto">Contacto</a></nav>
+<h1>Lautaro Barrionuevo</h1>
+<p class="lead">Programador jr de Bariloche, en Buenos Aires. Encuentro trabas en el trabajo diario y armo herramientas para resolverlas.</p>
+</div>
+<svg class="ridge" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="815" cy="62" r="26" fill="var(--sun)"/>
+<path fill="var(--far)" d="M0 170L130 105L190 130L300 45L335 85L360 60L470 150L590 100L720 160L860 80L930 125L1040 70L1200 140V260H0Z"/>
+<path fill="var(--mid)" d="M0 205L190 135L330 200L520 150L700 215L930 150L1070 190L1200 165V260H0Z"/>
+<path fill="var(--near)" d="M0 228l30-8 12-30 12 30 20 2 14-42 14 42 40 8 16-28 16 30 90 8 160-6 20-32 14 30 18-46 16 46 30 6 200 4 150-10 18-36 16 36 20-4 14-44 16 46 40 2 140-12 24 6L1200 222V260H0Z"/>
+</svg>
+</header>
+
+<main class="w">
+<section id="proyectos">
+<h2>Proyectos</h2>
+<article class="project">
+<div>
+<h3>Event Description Fixer</h3>
+<p>Herramienta web que corrige viñetas desalineadas y espaciados en las descripciones HTML de páginas de registro a eventos.</p>
+<p>Detecté el problema, definí las reglas de formato, la desarrollé y la compartí con mi equipo.</p>
+<p class="tech">HTML, CSS, JavaScript, nube de Microsoft y Copilot Cowork.</p>
+</div>
+<div class="ba" role="group" aria-label="Ejemplo de antes y después">
+<div><strong>Antes</strong>
+<p class="bad"><i>•</i>Charlas y demostraciones en vivo, con espacio para preguntas del público.</p></div>
+<div><strong>Después</strong>
+<p class="good"><i>•</i>Charlas y demostraciones en vivo, con espacio para preguntas del público.</p></div>
+</div>
+</article>
+<article class="project">
+<div>
+<h3>BarrBaum</h3>
+<p>Landing para un servicio de encuestas y mensajería por WhatsApp dirigido a marcas, con formulario de consultas, contacto directo y dominio propio.</p>
+<p>Para el trabajo con encuestas también creé una pequeña aplicación en Python que agenda automáticamente toda la base de contactos.</p>
+<p class="tech">HTML, CSS, JavaScript, Python, GitHub, Cloudflare y Formspree.</p>
+<a href="https://barrbaum.com.ar" target="_blank" rel="noopener">Visitar el sitio</a>
+</div>
+<div class="shot"><img src="img/barrbaum.jpg" width="1280" height="800" loading="lazy" alt="Página de inicio de BarrBaum, con el título «Tecnología que conecta. Personas que acompañan.»"></div>
+</article>
+</section>
+
+<section id="sendero">
+<h2>El recorrido</h2>
+<ol class="trail" reversed>
+<li><h3>Ingeniería en Sistemas en la UTN</h3><p class="when">Próxima cumbre, 2027</p></li>
+<li class="now"><h3>BarrBaum, emprendimiento propio</h3><p class="when">Agosto de 2026 a hoy, por proyecto</p><p>En nuestro primer trabajo, de un mes y medio, hice encuestas por WhatsApp: contacté a las personas, les acerqué el cuestionario y ordené la información de los chats. También automaticé parte del proceso.</p></li>
+<li class="now"><h3>Service Delivery Executive en VML para Microsoft</h3><p class="when">2025 a hoy</p><p>Creo y valido eventos, reviso el trabajo de herramientas de IA y reporto sus errores. Además, desarrollo herramientas que mejoran la calidad del trabajo y ahorran tiempo.</p></li>
+<li><h3>Atención al público en Rapa Nui</h3><p class="when">2023 a 2025</p></li>
+<li><h3>Gestión de cobranzas para Edenor en Gedco</h3><p class="when">2023</p><p>Aprendí a usar el sistema de gestión de mora y contactaba a clientes con pagos atrasados.</p></li>
+<li><h3>Encargado de turno en Mostaza</h3><p class="when">2022 a 2023</p><p>A cargo de equipo y stock.</p></li>
+<li><h3>Administrador del sistema escolar del colegio Qmark</h3><p class="when">2019, Bariloche</p><p>En el sistema se gestionaban tareas y calificaciones. Acompañaba a docentes y alumnos en su uso y era el nexo con el desarrollador para resolver errores. También fui ayudante de tutoría.</p></li>
+</ol>
+</section>
+
+<section id="herramientas">
+<h2>Herramientas e idiomas</h2>
+<dl>
+<dt>Tecnologías</dt><dd>HTML, CSS, JavaScript, Python, React y Node.js (aprendiendo), C, C++, Visual Studio, Excel, Power BI, Copilot Cowork y Claude.</dd>
+<dt>Cursando</dt><dd>Desarrollo Full Stack en Coderhouse.</dd>
+<dt>Idiomas</dt><dd>Español nativo. Inglés de uso laboral: lectura y comprensión avanzadas, conversación intermedia.</dd>
+</dl>
+</section>
+
+<section id="montana">
+<h2>Fuera de la pantalla</h2>
+<p>Crecí en Villa Los Coihues, Bariloche. De ahí me quedó el gusto por salir a caminar cerro arriba, y si al final hay un refugio, mejor.</p>
+<div class="photos">
+<figure><img class="summit" src="img/montana.jpg" width="734" height="743" loading="lazy" alt="Lautaro de espaldas, sentado sobre una roca, mirando un valle de montaña con bosque rojizo"><figcaption>Camino del refugio Frey al Jakob, con el Valle del Arroyo Rucaco de frente.</figcaption></figure>
+<figure><img class="lake" src="img/lago.jpg" width="728" height="920" loading="lazy" alt="Perro lanudo marrón y blanco entrando al agua de un lago, con montañas al fondo"><figcaption>Lago Nahuel Huapi, Bariloche.</figcaption></figure>
+</div>
+</section>
+</main>
+
+<footer id="contacto"><div class="w">
+<h2>¿Hablamos?</h2>
+<p>Detecto dónde se traba un proceso y construyo la herramienta para destrabarlo. Eso es lo que aporto a un equipo.</p>
+<div class="links">
+<a href="mailto:lautaro.barrionuevo@hotmail.com">lautaro.barrionuevo@hotmail.com</a>
+<a href="https://www.linkedin.com/in/lautaro-barrionuevo" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/LautaroBarrionuevo" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div></footer>
+</body>
+</html>
