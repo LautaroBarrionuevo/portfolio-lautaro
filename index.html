@@ -102,6 +102,7 @@ figcaption{color:var(--soft);font-size:.92rem;margin-top:8px}
 
 /* Contacto */
 footer{background:var(--near);color:#eef3f1;margin-top:96px;padding:64px 0 calc(64px + env(safe-area-inset-bottom,0px))}
+.contact{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center}
 footer h2{margin-bottom:16px}
 footer a{color:#fff}
 .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
@@ -110,6 +111,8 @@ footer a{color:#fff}
   section{padding-top:72px}
   .trail{--r:22px}
   .trail li{padding:24px 20px 28px}
+  .contact{grid-template-columns:1fr;gap:28px}
+  .contact img{width:150px}
   .photos{grid-template-columns:1fr;gap:24px}
   .photos img{height:auto;aspect-ratio:1}
   dl{grid-template-columns:1fr;gap:2px}
@@ -201,8 +204,9 @@ footer a{color:#fff}
 <section id="herramientas">
 <h2>Herramientas e idiomas</h2>
 <dl>
-<dt>Tecnologías</dt><dd>HTML, CSS, JavaScript, Python, Git, C, C++, Visual Studio, Excel, Power BI, Copilot Cowork y Claude.</dd>
-<dt>Aprendiendo</dt><dd>React, Node.js, Next.js, TypeScript, Supabase, Sass y Figma.</dd>
+<dt>Desarrollo web</dt><dd>HTML, CSS, Sass, JavaScript, TypeScript, React, Next.js y Node.js.</dd>
+<dt>Lenguajes y datos</dt><dd>Python, C, C++, Supabase, Excel y Power BI.</dd>
+<dt>Entorno de trabajo</dt><dd>Git, Visual Studio, Figma, Copilot Cowork y Claude.</dd>
 <dt>Cursando</dt><dd>Desarrollo Full Stack en Coderhouse.</dd>
 <dt>Idiomas</dt><dd>Español nativo. Inglés de uso laboral: lectura y comprensión avanzadas, conversación intermedia.</dd>
 </dl>
@@ -218,13 +222,16 @@ footer a{color:#fff}
 </section>
 </main>
 
-<footer id="contacto"><div class="w">
+<footer id="contacto"><div class="w contact">
+<img src="img/lautaro.jpg" width="520" height="520" loading="lazy" alt="Retrato de Lautaro Barrionuevo">
+<div>
 <h2>¿Hablamos?</h2>
 <p>Detecto dónde se traba un proceso y construyo la herramienta para destrabarlo. Eso es lo que aporto a un equipo.</p>
 <div class="links">
 <a href="mailto:lautaro.barrionuevo@hotmail.com">lautaro.barrionuevo@hotmail.com</a>
 <a href="https://www.linkedin.com/in/lautaro-barrionuevo" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/LautaroBarrionuevo" target="_blank" rel="noopener">GitHub</a>
+</div>
 </div>
 </div></footer>
 </body>
