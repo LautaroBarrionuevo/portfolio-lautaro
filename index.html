@@ -64,6 +64,14 @@ h1{font-size:clamp(2.3rem,8vw,5rem);line-height:1.02;letter-spacing:-.02em;paddi
 .good{text-indent:-1.2em}
 .ba i{font-style:normal;display:inline-block;width:1.2em;text-indent:0;color:var(--link)}
 
+.status{color:var(--link);font-weight:600;font-size:.92rem;margin-bottom:8px}
+.agenda{border:1px solid var(--line);font-size:.95rem}
+.agenda strong{display:block;padding:14px 20px;font-size:.88rem;color:var(--soft)}
+.agenda ul{list-style:none;margin:0;padding:0}
+.agenda li{display:flex;gap:20px;padding:10px 20px;border-top:1px solid var(--line);color:var(--soft)}
+.agenda span{width:3.2em;font-variant-numeric:tabular-nums}
+.agenda .free{color:var(--link);font-weight:600}
+
 /* Sendero: cada tramo dibuja media curva y el siguiente la continúa del otro lado */
 .trail{--r:64px;list-style:none;margin:0;padding:0}
 .trail li{position:relative;background:var(--bg);border:3px dashed var(--trail);padding:30px 40px 34px;margin-top:-3px}
@@ -162,6 +170,19 @@ footer a{color:#fff}
 </div>
 <div class="shot"><img src="img/barrbaum.jpg" width="1280" height="800" loading="lazy" alt="Página de inicio de BarrBaum, con el título «Tecnología que conecta. Personas que acompañan.»"></div>
 </article>
+<article class="project">
+<div>
+<h3>Turnos para podología</h3>
+<p class="status">En desarrollo</p>
+<p>Aplicación web para que un consultorio gestione su agenda. Ya tiene ingreso de profesionales, horarios y bloqueos; sigue la reserva online.</p>
+<p>La base de datos impide que dos turnos se superpongan y cada profesional ve solo sus pacientes.</p>
+<p class="tech">Next.js, TypeScript, Supabase y Claude Code.</p>
+</div>
+<div class="agenda" role="group" aria-label="Ejemplo de agenda con horarios libres, ocupados y bloqueados">
+<strong>Ejemplo de agenda</strong>
+<ul><li><span>9:00</span>Ocupado</li><li class="free"><span>10:00</span>Libre</li><li class="free"><span>11:00</span>Libre</li><li><span>12:00</span>Bloqueado</li></ul>
+</div>
+</article>
 </section>
 
 <section id="sendero">
@@ -180,7 +201,8 @@ footer a{color:#fff}
 <section id="herramientas">
 <h2>Herramientas e idiomas</h2>
 <dl>
-<dt>Tecnologías</dt><dd>HTML, CSS, JavaScript, Python, React y Node.js (aprendiendo), C, C++, Visual Studio, Excel, Power BI, Copilot Cowork y Claude.</dd>
+<dt>Tecnologías</dt><dd>HTML, CSS, JavaScript, Python, Git, C, C++, Visual Studio, Excel, Power BI, Copilot Cowork y Claude.</dd>
+<dt>Aprendiendo</dt><dd>React, Node.js, Next.js, TypeScript, Supabase, Sass y Figma.</dd>
 <dt>Cursando</dt><dd>Desarrollo Full Stack en Coderhouse.</dd>
 <dt>Idiomas</dt><dd>Español nativo. Inglés de uso laboral: lectura y comprensión avanzadas, conversación intermedia.</dd>
 </dl>
